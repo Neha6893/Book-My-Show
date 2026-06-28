@@ -1,0 +1,20 @@
+package com.nym.BookMyShow.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.time.LocalDateTime;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class ShowDto {
+    private  Long id;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    private MovieDto movie;
+    private ScreenDto screenDto;
+    private ShowSeatDto  available;
+
+}
