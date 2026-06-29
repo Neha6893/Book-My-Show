@@ -25,6 +25,7 @@ public class Theater {
 
     private Integer screen;
 
+    private String address;
     @OneToMany(mappedBy = "theater",cascade = CascadeType.ALL)
     private List<Screen> screens;
 

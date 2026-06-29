@@ -22,8 +22,9 @@ public class Movie {
     private String description;
     private String language;
     private String genre;
-    private String durationMins;
+    private Integer durationMins;
     private String releaseDate;
     @OneToMany(mappedBy = "movie",cascade = CascadeType.ALL)
     private List<Show> shows;
+    private String posterUrl;
 }

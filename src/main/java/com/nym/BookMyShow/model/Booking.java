@@ -19,7 +19,7 @@ public class Booking {
     private Long id ;
 
     @Column(name = "booking_no",nullable = false)
-    private Long bookingNo;
+    private String bookingNo;
 
     @Column(name = "booking_time",nullable = false)
     private LocalDateTime bookingTime;

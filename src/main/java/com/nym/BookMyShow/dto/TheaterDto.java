@@ -14,5 +14,7 @@ public class TheaterDto {
     private String name;
     private String city;
     private String address;
+    private Integer totalScreen;
     private List<ScreenDto> screen;
+
 }

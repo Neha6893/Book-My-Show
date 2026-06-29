@@ -12,7 +12,7 @@ import java.util.List;
 @NoArgsConstructor
 public class BookingDto {
     private Long id;
-    private Long bookingNo;
+    private String bookingNo;
     private LocalDateTime bookingTime;
     private UserDto user;
     private String bookingStaus;
@@ -20,4 +20,5 @@ public class BookingDto {
     private PaymentDto bookingPayment;
     private ShowDto showDto;
     private Double totalAmount;
+
 }

@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @AllArgsConstructor
@@ -15,6 +16,6 @@ public class ShowDto {
     private LocalDateTime endTime;
     private MovieDto movie;
     private ScreenDto screenDto;
-    private ShowSeatDto  available;
+    private List<ShowSeatDto>  available;
 
 }
