@@ -13,7 +13,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -83,6 +82,66 @@ public class BookingService {
         showSeatRepository.saveAll(requestedSeats);
 
         return mapToBookingDto(booking,requestedSeats);
+    }
+
+
+
+
+    public BookingDto getBookingById(Long id){
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(()->new ResourceNotFoundException("Booking Not Found!!"));
+
+        List<ShowSeat> seats = showSeatRepository
+                .findAll()
+                .stream()
+                .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
+                .collect(Collectors.toList());
+        BookingDto bookingDto = mapToBookingDto(booking,seats);
+
+        return bookingDto;
+    }
+
+    public List<BookingDto> getBookingByUserId(Long id){
+
+        List<Booking> bookings = bookingRepository.findByUserId(id);
+        //returning list of booking from here ;returning list because user can done many bookings
+        return bookings.stream()
+                .map(booking->{
+                    List<ShowSeat> showSeats = showSeatRepository.findAll()
+                            .stream()
+                            .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
+                            .collect(Collectors.toList());
+                    return mapToBookingDto(booking,showSeats);
+                }).collect(Collectors.toList());
+    }
+
+    @Transactional
+    public BookingDto cancleBooking(Long id){
+        Booking booking = bookingRepository.findById(id)
+                .orElseThrow(()->new ResourceNotFoundException("Booking Not Found!!"));
+        booking.setStatus("CANCEL");
+
+        List<ShowSeat> seats = showSeatRepository
+                .findAll()
+                .stream()
+                .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
+                .collect(Collectors.toList());
+        BookingDto bookingDto = mapToBookingDto(booking,seats);
+
+        seats.forEach(seat-> {
+            seat.setStatus("AVAILABLE");
+            seat.setBooking(null);
+        });
+
+        if (booking.getPayment()!=null){
+            booking.getPayment().setStatus("REFUNDED");
+        }
+
+        Booking updateBooking = bookingRepository.save(booking);
+        showSeatRepository.saveAll(seats);
+
+
+        return mapToBookingDto(updateBooking,seats);
     }
 
     private BookingDto mapToBookingDto(Booking booking , List<ShowSeat> seats) {
@@ -160,61 +219,8 @@ public class BookingService {
         return bookingDto;
     }
 
-    public BookingDto getBookingById(Long id){
-        Booking booking = bookingRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Booking Not Found!!"));
-
-        List<ShowSeat> seats = showSeatRepository
-                .findAll()
-                .stream()
-                .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
-                .collect(Collectors.toList());
-        BookingDto bookingDto = mapToBookingDto(booking,seats);
-
-        return bookingDto;
-    }
-
-    public List<BookingDto> getBookingByUserId(Long id){
-
-        List<Booking> bookings = bookingRepository.findByUserId(id);
-        //returning list of booking from here ;returning list because user can done many bookings
-        return bookings.stream()
-                .map(booking->{
-                    List<ShowSeat> showSeats = showSeatRepository.findAll()
-                            .stream()
-                            .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
-                            .collect(Collectors.toList());
-                    return mapToBookingDto(booking,showSeats);
-                }).collect(Collectors.toList());
-    }
-
-    public BookingDto cancleBooking(Long id){
-        Booking booking = bookingRepository.findById(id)
-                .orElseThrow(()->new ResourceNotFoundException("Booking Not Found!!"));
-        booking.setStatus("CANCEL");
-
-        List<ShowSeat> seats = showSeatRepository
-                .findAll()
-                .stream()
-                .filter(seat->seat.getBooking()!=null && seat.getBooking().getId().equals(booking.getId()))
-                .collect(Collectors.toList());
-        BookingDto bookingDto = mapToBookingDto(booking,seats);
-
-        seats.forEach(seat-> {
-            seat.setStatus("AVAILABLE");
-            seat.setBooking(null);
-        });
-
-        if (booking.getPayment()!=null){
-            booking.getPayment().setStatus("REFUNDED");
-        }
-
-        Booking updateBooking = bookingRepository.save(booking);
-        showSeatRepository.saveAll(seats);
 
 
-        return mapToBookingDto(updateBooking,seats);
-    }
 
 
 }

@@ -20,6 +20,6 @@ public class MovieDto {
     private String genre;
     private Integer durationMins;
     private String releaseDate;
-    private List<Show> shows;
+    private List<ShowDto> shows;
     private String posterUrl;
 }
