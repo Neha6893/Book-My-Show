@@ -19,9 +19,7 @@ public class Screen {
 
     @Column(nullable = false)
     private String name;
-
     private Integer totalSeats;
-
     @ManyToOne
     @JoinColumn(name = "theater_id",nullable = false)
     private Theater theater;

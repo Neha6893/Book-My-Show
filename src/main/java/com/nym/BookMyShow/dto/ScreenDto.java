@@ -18,6 +18,6 @@ public class ScreenDto {
     private String name;
     private Integer totalSeats;
     private TheaterDto theater;
-    private List<ShowDto> shows;
-    private List<SeatDto> seats;
+//    private List<ShowDto> shows;
+//    private List<SeatDto> seats;
 }

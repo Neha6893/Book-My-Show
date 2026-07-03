@@ -1,16 +1,11 @@
 package com.nym.BookMyShow.service;
 
 import com.nym.BookMyShow.dto.MovieDto;
-import com.nym.BookMyShow.dto.ShowDto;
 import com.nym.BookMyShow.exception.ResourceNotFoundException;
 import com.nym.BookMyShow.model.Movie;
-import com.nym.BookMyShow.model.Screen;
-import com.nym.BookMyShow.model.Show;
 import com.nym.BookMyShow.repositories.MovieRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 

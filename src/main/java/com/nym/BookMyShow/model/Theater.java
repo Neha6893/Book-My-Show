@@ -23,7 +23,7 @@ public class Theater {
 
     private String city;
 
-    private Integer screen;
+    private Integer totalScreen;
 
     private String address;
     @OneToMany(mappedBy = "theater",cascade = CascadeType.ALL)

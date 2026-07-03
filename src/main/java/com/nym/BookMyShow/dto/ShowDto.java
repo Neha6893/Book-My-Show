@@ -16,6 +16,6 @@ public class ShowDto {
     private LocalDateTime endTime;
     private MovieDto movie;
     private ScreenDto screenDto;
-    private List<ShowSeatDto>  available;
+    private List<ShowSeatDto> available;
 
 }
